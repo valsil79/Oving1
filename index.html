@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hallo, verden!</title>
+<style>
+  :root {
+    --bg: #101314;
+    --bg-glow: #1c2422;
+    --accent: #7fe6c4;
+    --accent-soft: #4f9d8a;
+    --text: #f2f5f3;
+    --text-dim: #9fb0aa;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 30% 20%, var(--bg-glow) 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: "Iowan Old Style", "Georgia", serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  main {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .eyebrow {
+    font-family: "Courier New", monospace;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: fade-in 0.8s ease-out 0.2s forwards;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 12vw, 7rem);
+    font-weight: 400;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .verden {
+    display: block;
+    color: var(--accent);
+    font-style: italic;
+    position: relative;
+  }
+
+  h1 .hallo,
+  h1 .verden {
+    opacity: 0;
+    transform: translateY(0.4em);
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  h1 .hallo { animation-delay: 0.4s; }
+  h1 .verden { animation-delay: 0.65s; }
+
+  .comma {
+    color: var(--accent-soft);
+  }
+
+  .underline {
+    display: inline-block;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    margin-top: 1.5rem;
+    animation: grow 0.8s ease-out 1.4s forwards;
+  }
+
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-in {
+    to { opacity: 1; }
+  }
+
+  @keyframes grow {
+    to { width: 4rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow, h1 .hallo, h1 .verden, .underline {
+      animation: none;
+      opacity: 1;
+      transform: none;
+      width: 4rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Første linje kode</p>
+    <h1>
+      <span class="hallo">Hallo<span class="comma">,</span></span>
+      <span class="verden">verden</span>
+    </h1>
+    <span class="underline"></span>
+  </main>
+</body>
+</html>
